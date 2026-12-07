@@ -76,7 +76,7 @@ typedef struct
 /* Type Tree = pointer to Simpul */
     typedef struct tSimpul *Tree;
 
-/* Type SImpul = < info : Dermawan, left:Tree, right: Tree> */
+/* Type Simpul = < info : Dermawan, left:Tree, right: Tree> */
 typedef struct tSimpul
 {
     Dermawan info;
@@ -156,15 +156,22 @@ void PrintListDermawan(ListDermawan L);
 
 /*----------Prototype ADT  TREE ----------------*/
 /*Function Ftree(A: Dermawan, L: Tree, R: Tree) -> Tree
-    { Mengehasilkan Pohon baru dengan info A, Anak kiri L, anak kanan R} */
+    { Menghasilkan Pohon baru dengan info A, Anak kiri L, anak kanan R} */
 Tree Ftree(Dermawan A, Tree L, Tree R);
 
 /*Procedure AddDermawanUrut(input/output T: Tree, input D:Dermawan)
     {I.S. T dan D Terdefinisi}
     {F.S. T bertambah 1 daun}
-    {Proses : Menambahkan D ke Posisi Terkhir jika D.Uang > info(T).Uang, atau 
+    {Proses : Menambahkan D ke Posisi kiri jika D.Uang > info(T).Uang, atau 
               ke kanan jika D.Uang <= info(T).uang} */
 void AddDermawanUrut(Tree *T, Dermawan D);
+
+/* Procedure BuildTreeFromRekap(input R: ListDermawan, output T: Tree)
+   {I.S. R terdefinisi, mungkin kosong; T sembarang}
+   {F.S. T berisi seluruh elemen R yang tersusun terurut berdasarkan uang}
+   {Proses: Menginisialisasi T kosong lalu menelusuri R dan menambahkan
+            setiap elemennya ke T menggunakan AddDermawanUrut} */
+void BuildTreeFromRekap(ListDermawan R, Tree *T);
 
 /*************** PROTOTYPE HELPER REKAPITULASI ***************/
 /* Function SearchBarang(LB: ListBarang, nama: string, satuan: string) -> adrBarang

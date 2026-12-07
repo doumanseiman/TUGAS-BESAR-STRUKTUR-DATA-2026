@@ -34,6 +34,13 @@ int main(void)
     adrBarang B1, B2;
     Tree T;
 
+    /* Variabel uji Anggota 5 (Integrasi Rekap -> BST & Tracing Data Soal) */    
+    ListDermawan RSim;
+    ListBarang LBArifRekap, LBBudimanRekap;
+    Tree TRekap;
+    adrDermawan PR;
+    adrBarang PB;
+
     // algoritma
     CreateListDermawan(&L);
     printf("List awal kosong? %s\n\n", IsEmptyListDermawan(L) ? "true" : "false");
@@ -106,6 +113,46 @@ int main(void)
 
     printf("\n=== UJI BST DERMAWAN (IN-ORDER: UANG TERBESAR -> TERKECIL) ===\n");
     PrintInOrder(T);
+
+    /* ================= UJI BAGIAN ANGGOTA 5 (INTEGRASI & TRACING) ================= */
+    /* Simulasi List Rekapitulasi (RSim) sesuai 3 data tabel contoh soal:
+       - Arif Bijaksana : 1.000.000 + 500.000 = 1.500.000 (barang kosong)
+       - Budiman Luhur  : 0 (120 kg beras)
+       TODO (setelah Anggota 2 merge): ganti simulasi RSim dengan RekapDermawan(L, &RSim); */
+    CreateListDermawan(&RSim);
+
+    CreateListBarang(&LBArifRekap);
+    InsertLastDermawan(&RSim,
+        createDermawan("337411005", "Arif Bijaksana", "081234567890",
+                       "15-12-2025", 1500000, LBArifRekap));
+
+    CreateListBarang(&LBBudimanRekap);
+    InsertLastBarang(&LBBudimanRekap, createBarang("beras", 120, "kg"));
+    InsertLastDermawan(&RSim,
+        createDermawan("332112003", "Budiman Luhur", "081987654321",
+                       "12-12-2025", 0, LBBudimanRekap));
+
+    printf("\n=== UJI ANGGOTA 5: SIMULASI LIST REKAPITULASI (RSim) ===\n");
+    PrintListDermawan(RSim);
+
+    BuildTreeFromRekap(RSim, &TRekap);
+    printf("\n=== UJI ANGGOTA 5: HASIL BuildTreeFromRekap (IN-ORDER) ===\n");
+    PrintInOrder(TRekap);
+
+    /* Bersihkan memori milik uji Anggota 5 */
+    DealokasiTree(&TRekap);
+    while (!IsEmptyListDermawan(RSim))
+    {
+        PR = First(RSim);
+        First(RSim) = next(PR);
+        while (!IsEmptyListBarang(info(PR).barang))
+        {
+            PB = First(info(PR).barang);
+            First(info(PR).barang) = next(PB);
+            DealokasiBarang(&PB);
+        }
+        DealokasiDermawan(&PR);
+    }
 
     /* Bersihkan memori di paling akhir */
     DealokasiTree(&T);
