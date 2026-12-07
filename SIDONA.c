@@ -267,6 +267,25 @@ void AddDermawanUrut(Tree *T, Dermawan D)
     }
 }
 
+/* Procedure BuildTreeFromRekap(input R: ListDermawan, output T: Tree)
+   {I.S. R terdefinisi, mungkin kosong; T sembarang}
+   {F.S. T berisi seluruh elemen R yang tersusun terurut berdasarkan uang}
+   {Proses: Menginisialisasi T kosong lalu menelusuri R dan menambahkan
+            setiap elemennya ke T menggunakan AddDermawanUrut} */
+void BuildTreeFromRekap(ListDermawan R, Tree *T)
+{
+    // kamus lokal
+    adrDermawan P;
+    // algoritma
+    *T = NIL;
+    P = First(R);
+    while (P != NIL)
+    {
+        AddDermawanUrut(T, info(P));
+        P = next(P);
+    }
+}
+
 /*************** REALISASI HELPER REKAPITULASI ***************/
 /* Function SearchBarang(LB: ListBarang, nama: string, satuan: string) -> adrBarang
    {Mencari elemen Barang pada LB dengan nama dan satuan yang sama;
