@@ -208,4 +208,16 @@ adrDermawan SearchDermawanByNIK(ListDermawan L, const char *nik);
    {F.S. Elemen baru berisi D ditambahkan sebagai elemen terakhir L}
    {Proses: Mengalokasikan elemen D dan menyambungkannya di akhir list L} */
 void InsertLastDermawan(ListDermawan *L, Dermawan D);
+
+/*************** PROTOTYPE SOAL 2: REKAPITULASI ***************/
+/* Procedure RekapDermawan(input L: ListDermawan, output R: ListDermawan)
+   {I.S. L terdefinisi, mungkin kosong}
+   {F.S. R berisi satu elemen per NIK unik pada L. uang = total uang semua
+         donasi NIK tersebut, barang = gabungan barang semua donasinya
+         (nama dan satuan sama dijumlahkan). tanggal = tanggal donasi pertama.
+         L tidak berubah}
+   {Proses: Menelusuri L; bila NIK belum ada di R, salin dermawan (deep copy
+            barang) ke akhir R; bila sudah ada, tambahkan uang dan gabungkan barang} */
+void RekapDermawan(ListDermawan L, ListDermawan *R);
+
 #endif

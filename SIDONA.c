@@ -436,3 +436,36 @@ void InsertLastDermawan(ListDermawan *L, Dermawan D)
         }
     }
 }
+
+/*************** REALISASI SOAL 2: REKAPITULASI ***************/
+/* Procedure RekapDermawan(input L: ListDermawan, output R: ListDermawan)
+   {I.S. L terdefinisi, mungkin kosong}
+   {F.S. R berisi satu elemen per NIK unik pada L; uang dan barang adalah total
+         seluruh donasi NIK tersebut; L tidak berubah} */
+void RekapDermawan(ListDermawan L, ListDermawan *R)
+{
+    // kamus lokal
+    adrDermawan P, Q;
+    Dermawan D;
+    // algoritma
+    CreateListDermawan(R);
+    P = First(L);
+    while (P != NIL)
+    {
+        Q = SearchDermawanByNIK(*R, info(P).nik);
+        if (Q != NIL)
+        {
+            /* NIK sudah ada di R: akumulasi */
+            info(Q).uang = info(Q).uang + info(P).uang;
+            MergeListBarang(&info(Q).barang, info(P).barang);
+        }
+        else
+        {
+            /* NIK baru: salin dermawan; barang di-deep copy agar R tidak berbagi simpul dengan L */
+            D = info(P);
+            CopyListBarang(info(P).barang, &D.barang);
+            InsertLastDermawan(R, D);
+        }
+        P = next(P);
+    }
+}
